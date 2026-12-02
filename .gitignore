@@ -1,0 +1,44 @@
+# Terraform sensitive and generated files
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.tfvars
+!terraform.tfvars.example
+crash.log
+override.tf
+override.tf.json
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backups
+*.backup
+*.save
+*.pre_cleanup
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Old code backups
+*.backup*
+
+# Personal project documents and archives
+Screenshots/
+*.pdf
+*.zip
+*.tar.gz
+
+# SSH private keys
+casas-lms-key*

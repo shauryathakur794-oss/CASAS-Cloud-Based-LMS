@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Assignments - CASAS LMS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            margin: 10px 0;
+        }
+
+        button, .btn {
+            background: #2563eb;
+            color: white;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .marks {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Assignments</h1>
+
+    <a href="/dashboard" class="btn">Back to Dashboard</a>
+
+    <br><br>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% for assignment in assignments %}
+
+        <div class="card">
+
+            <h2>{{ assignment.title }}</h2>
+
+            <p>
+                <strong>Course:</strong>
+                {{ assignment.course_name }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ assignment.description or 'No instructions provided' }}
+            </p>
+
+            <p>
+                <strong>Due Date:</strong>
+                {{ assignment.due_date or 'No due date' }}
+            </p>
+
+            <hr>
+
+            <h3>Submit Your Assignment</h3>
+
+            <form method="POST"
+      enctype="multipart/form-data"
+      action="/assignments/{{ assignment.assignment_id }}/submit">
+
+    <textarea
+        name="submission_text"
+        rows="5"
+        placeholder="Write your assignment answer here...">{{ assignment.submission_text or '' }}</textarea>
+
+    <br><br>
+
+    <label>Upload Assignment File (Optional):</label>
+
+    <input
+        type="file"
+        name="assignment_file"
+        accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.zip,.xls,.xlsx">
+
+    <br><br>
+
+    <button type="submit">
+        {% if assignment.submission_id %}
+            Update Submission
+        {% else %}
+            Submit Assignment
+        {% endif %}
+    </button>
+
+</form>
+            <hr>
+
+            <h3>Submission Status</h3>
+
+            {% if assignment.submission_id %}
+                <p>Submitted successfully.</p>
+                <p>
+                    <strong>Submitted at:</strong>
+                    {{ assignment.submitted_at }}
+                </p>
+            {% else %}
+                <p>Not submitted yet.</p>
+            {% endif %}
+
+            <div class="marks">
+                <h3>Marks and Teacher Feedback</h3>
+
+                {% if assignment.score is not none %}
+                    <p>
+                        <strong>Marks:</strong>
+                        {{ assignment.score }} / 100
+                    </p>
+
+                    <p>
+                        <strong>Feedback:</strong>
+                        {{ assignment.feedback or 'No feedback provided' }}
+                    </p>
+                {% elif assignment.submission_id %}
+                    <p>Your assignment is awaiting evaluation.</p>
+                {% else %}
+                    <p>Submit your assignment to receive marks.</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="card">
+            <p>No assignments available for your enrolled courses yet.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

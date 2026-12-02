@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Assignments - CASAS LMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>My Assignments</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <a class="btn" href="/assignments/create">Create New Assignment</a>
+    <a class="btn" href="/submissions">View Student Submissions</a>
+    <a class="btn" href="/dashboard">Dashboard</a>
+
+    <br><br>
+
+    {% for assignment in assignments %}
+        <div class="card">
+            <h2>{{ assignment.title }}</h2>
+
+            <p><strong>Course:</strong> {{ assignment.course_name }}</p>
+
+            <p><strong>Description:</strong>
+                {{ assignment.description or 'No description provided' }}
+            </p>
+
+            <p><strong>Due Date:</strong>
+                {{ assignment.due_date or 'No due date' }}
+            </p>
+
+            <p><strong>Created:</strong> {{ assignment.created_at }}</p>
+        </div>
+    {% else %}
+        <div class="card">
+            <p>You have not created any assignments yet.</p>
+        </div>
+    {% endfor %}
+
+</div>
+</body>
+</html>

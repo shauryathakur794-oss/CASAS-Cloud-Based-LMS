@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance - CASAS LMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 25px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+        h1 {
+            color: #1e3a8a;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #1e3a8a;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+        .btn {
+            display: inline-block;
+            background: #1e3a8a;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Student Performance</h1>
+
+    <p>Welcome, {{ name }}</p>
+
+    <a href="/dashboard" class="btn">
+        Back to Dashboard
+    </a>
+
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Assignment</th>
+            <th>Submission Date</th>
+            <th>Marks</th>
+            <th>Feedback</th>
+        </tr>
+
+        {% for item in performance %}
+        <tr>
+            <td>{{ item.student_name }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.course_name }}</td>
+            <td>{{ item.assignment_title or 'No assignment' }}</td>
+            <td>{{ item.submitted_at or 'Not submitted' }}</td>
+            <td>{{ item.score if item.score is not none else 'Not graded' }}</td>
+            <td>{{ item.feedback or '-' }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7">No student performance records found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

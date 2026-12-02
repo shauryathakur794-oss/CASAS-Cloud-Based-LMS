@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Assignment - CASAS LMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            box-sizing: border-box;
+        }
+        button, .btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Create New Assignment</h2>
+
+    <form method="POST">
+        <label>Assignment Title</label>
+        <input type="text" name="title" required maxlength="200"
+               placeholder="Enter assignment title">
+
+        <label>Select Course</label>
+        <select name="course_id" required>
+            <option value="">Choose a course</option>
+            {% for course in courses %}
+            <option value="{{ course.id }}">
+                {{ course.course_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Description / Instructions</label>
+        <textarea name="description" rows="5"
+                  placeholder="Enter assignment instructions"></textarea>
+
+        <label>Due Date</label>
+        <input type="datetime-local" name="due_date">
+
+        <button type="submit">Create Assignment</button>
+    </form>
+
+    <br>
+    <a class="btn" href="/dashboard">Back to Dashboard</a>
+</div>
+</body>
+</html>

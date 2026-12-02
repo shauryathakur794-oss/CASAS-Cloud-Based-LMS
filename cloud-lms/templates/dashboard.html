@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASAS LMS Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card, .course {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .courses {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .course {
+            width: 250px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logout {
+            background: #ef4444;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .enrolled {
+            color: #15803d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CASAS Cloud LMS</h1>
+    <a href="/logout" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Welcome, {{ name }}!</h2>
+        <p>Role: {{ role }}</p>
+        <p>Welcome to the Cloud-Based Learning Management System.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if role == 'student' %}
+
+        <h2>Available Courses</h2>
+
+        <div class="courses">
+            {% for course in courses %}
+                <div class="course">
+                    <h3>{{ course.course_name }}</h3>
+                    <p>{{ course.description }}</p>
+
+                    {% if course.id in enrolled_courses | map(attribute='id') | list %}
+                        <p class="enrolled">Already Enrolled</p>
+                    {% else %}
+                        <form action="{{ url_for('enroll', course_id=course.id) }}"
+                              method="POST">
+                            <button type="submit" class="btn">
+                                Enroll
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p>No courses available.</p>
+            {% endfor %}
+        </div>
+<div class="card">
+    <h2>My Learning Activities</h2>
+    <p>View assignments, submit your work and check your marks.</p>
+
+    <a href="/student/assignments" class="btn">
+        View My Assignments and Marks
+    </a>
+</div>
+        <h2>My Courses / Enrolled Courses</h2>
+
+        {% if enrolled_courses %}
+            <div class="courses">
+                {% for course in enrolled_courses %}
+                    <div class="course">
+                        <h3>{{ course.course_name }}</h3>
+                        <p>{{ course.description }}</p>
+                        <p class="enrolled">Enrollment Successful</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card">
+                <p>You have not enrolled in any courses yet.</p>
+            </div>
+        {% endif %}
+
+    {% endif %}
+
+    {% if role == 'teacher' %}
+    <div class="card">
+        <h2>Teacher Dashboard</h2>
+
+        <p>Welcome to your teacher panel.</p>
+
+        <p>Create assignments, manage your assignments,
+           and check student submissions.</p>
+
+        <br>
+
+        <a href="/assignments/create" class="btn">
+            Create Assignment
+        </a>
+
+        <br><br>
+
+        <a href="/assignments" class="btn">
+            View My Assignments
+        </a>
+
+        <br><br>
+
+        <a href="/submissions" class="btn">
+            View Student Submissions and Marks
+        </a>
+    </div>
+{% endif %}
+
+    {% if role == 'admin' %}
+        <div class="card">
+            <h2>Admin Dashboard</h2>
+            <p>Manage teachers, students, courses and performance.</p>
+
+            <br>
+
+            <a href="/add_teacher" class="btn">Add Teacher</a>
+
+            <br><br>
+
+            <a href="/manage_teachers" class="btn">
+                Manage Teachers
+            </a>
+<br><br>
+
+<a href="/admin/student-performance" class="btn">
+    View Student Performance
+</a>
+
+       </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
